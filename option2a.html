@@ -3,18 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Option 2a</title>
+    <title>Theater Exit Lock</title>
     <link rel="stylesheet" href="FPStory.css">
 </head>
-<body>
-    <h1>Option 2a</h1>
-    <p>You follow the character to the exit. As you continue running, you realize like the character, you've just been running in circles this whole time.</p>
-    <p>The door gets farther and farther away the more you run.</p>
-    <p>You attempt to run the other direction, but it only brings you back to where you were. Like the movie, you will continue running for an eternity.</p>
-    <p>You don't get sick. You don't get tired. On the other side of you, you see yourself watching a giant screen. You can't warn them. You can only keep running.</p>
-    <h2>LOOP ENDING</h2>
-    <button id="back-btn" data-target="option1a1.html">Back to the movie choice</button>
-    <button id="restart-btn" data-target="index.html">Start over</button>
+<body id="background2">
+    <h1>There's a lock on the door leading outside the theater</h1>
+    <p>You will have to input a certain key to unlock the door. The key is a 4-digit number.</p>
+    <button id="hint-button" type="button" aria-expanded="false" aria-controls="hint">Press for Hint</button>
+    <p id="hint" hidden>Hint: Kaprekar's Constant!</p>
+
+    <form id="combination-form" data-combination="6174">
+        <fieldset class="lock-dials">
+            <legend>Set the four lock digits</legend>
+            <div class="lock-dial">
+                <label for="digit-1">First digit</label>
+                <input id="digit-1" name="digit-1" type="range" min="0" max="9" value="0">
+                <output for="digit-1">0</output>
+            </div>
+            <div class="lock-dial">
+                <label for="digit-2">Second digit</label>
+                <input id="digit-2" name="digit-2" type="range" min="0" max="9" value="0">
+                <output for="digit-2">0</output>
+            </div>
+            <div class="lock-dial">
+                <label for="digit-3">Third digit</label>
+                <input id="digit-3" name="digit-3" type="range" min="0" max="9" value="0">
+                <output for="digit-3">0</output>
+            </div>
+            <div class="lock-dial">
+                <label for="digit-4">Fourth digit</label>
+                <input id="digit-4" name="digit-4" type="range" min="0" max="9" value="0">
+                <output for="digit-4">0</output>
+            </div>
+        </fieldset>
+        <button type="submit">Submit combination</button>
+    </form>
+    <p id="lock-message" role="status" aria-live="polite"></p>
+    <button id="continue-button" data-target="loopEnding.html" hidden>Go through the door</button>
+
     <script src="story.js"></script>
 </body>
 </html>

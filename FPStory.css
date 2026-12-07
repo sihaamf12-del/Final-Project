@@ -7,16 +7,19 @@ body {
     align-items: center;
     margin: 0;
     padding: 2rem;
+    background: linear-gradient(135deg, #111827, #343a40);
 }
 
 #background1 {
-    background-image: url("https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/2076595726_a1pj9e?_a=BAVMn6E80");
+    background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
+        url("https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/2076595726_a1pj9e?_a=BAVMn6E80");
     background-size: cover;
     background-position: center;
 }
 
 #background2 {
-    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjeZgLdcAH1Mc2KZilnxCgfTV5vN6sa1ho00cpeT_g59Ps6jdfmttfDoJr&s=10");
+    background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjeZgLdcAH1Mc2KZilnxCgfTV5vN6sa1ho00cpeT_g59Ps6jdfmttfDoJr&s=10");
     background-size: cover;
     background-position: center;
 }
@@ -45,3 +48,129 @@ h3 {
 h1 {
     font-size: 2rem;
 }
+
+#combination-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.lock-dials {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(100%, 560px);
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 2px solid #f399bb;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+}
+
+.lock-dials legend {
+    padding: 0 0.5rem;
+    font-weight: bold;
+}
+
+.lock-dial {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.lock-dial input {
+    width: 100%;
+    min-width: 0;
+    accent-color: #e0abe0;
+}
+
+.lock-dial output {
+    min-width: 2.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: #fff;
+    color: #1b1b1b;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+#lock-message {
+    min-height: 1.5em;
+}
+
+button {
+    min-width: 220px;
+    max-width: 420px;
+    margin: 6px 0;
+    padding: 12px 22px;
+    border: 2px solid #f399bb;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e0abe0, #d480bf);
+    color: #1b1b1b;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #e0b950, #fff0a8);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#back-btn,
+#restart-btn {
+    background: linear-gradient(135deg, #343434, #555);
+    border-color: #aaa;
+    color: #fff;
+}
+
+#back-btn:hover,
+#restart-btn:hover {
+    background: linear-gradient(135deg, #4a4a4a, #777);
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 1rem;
+    }
+
+    .lock-dials {
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .lock-dial label {
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+

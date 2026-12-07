@@ -13,6 +13,16 @@
     <p>As you leave, you look over to the other prisoners who chose the scientist's offer and are now suffering the consequences. Guess you made the smart choice.</p>
     <h2>SMART ENDING</h2>
     <button id="restart-btn" data-target="index.html">Start over</button>
+    <img id="ray-gun" src="https://static.wikia.nocookie.net/nazizombies/images/b/b1/Ray_Gun.png/revision/latest?cb=20110407020333" alt="Smart Ending Image" style="width: 100%; max-width: 600px; margin-top: 20px;">
     <script src="story.js"></script>
+    <script>
+        document.getElementById("ray-gun").addEventListener("click", function() {
+            var audio = new Audio('JSconfetti.mp3');
+            audio.play();
+            alert("You got the Ray Gun!");
+            document.getElementById("ray-gun").style.display = "none";
+            window.addToInventory("Ray Gun");
+        });
+    </script>
 </body>
 </html>
