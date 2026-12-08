@@ -193,3 +193,13 @@ if (currentPage === "option1b1.html" && window.inventory.includes("Antidote")) {
 
     document.getElementById("dont-trust-btn").after(antidoteButton);
 }
+
+if (currentPage === "option1.html" && window.inventory.includes("Master Key")) {
+    const masterButton = document.createElement("button");
+    masterButton.textContent = "Use Master Key";
+
+    masterButton.addEventListener("click", () => {
+        alert("The Master Key has allowed you to access a secret room!")
+        window.location.href = "secretEnding.html";
+    });
+}
