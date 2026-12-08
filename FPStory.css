@@ -10,6 +10,38 @@ body {
     background: linear-gradient(135deg, #111827, #343a40);
 }
 
+.story-progress {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), 560px);
+    padding: 0.65rem 0.85rem;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.story-progress progress {
+    flex: 1;
+    width: 100%;
+    height: 0.75rem;
+    accent-color: #d480bf;
+}
+
+.story-progress-value {
+    min-width: 3ch;
+    font-weight: bold;
+    text-align: right;
+}
+
 #background1 {
     background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
         url("https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/2076595726_a1pj9e?_a=BAVMn6E80");
@@ -20,6 +52,27 @@ body {
 #background2 {
     background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
         url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjeZgLdcAH1Mc2KZilnxCgfTV5vN6sa1ho00cpeT_g59Ps6jdfmttfDoJr&s=10");
+    background-size: cover;
+    background-position: center;
+}
+
+#loop-background {
+    background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
+        url("https://miro.medium.com/v2/resize:fit:1400/0*5SBEbjHyV23mxq4v");
+    background-size: cover;
+    background-position: center;
+}
+
+#theater-background {
+    background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
+        url("https://img.magnific.com/free-vector/flat-design-movie-theater-background_23-2150998489.jpg?semt=ais_hybrid&w=740&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+#lab-background {
+    background-image: linear-gradient(rgba(5, 8, 18, 0.62), rgba(5, 8, 18, 0.62)),
+        url("https://plus.unsplash.com/premium_photo-1764687642675-3f4925d0a18a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
     background-size: cover;
     background-position: center;
 }
@@ -65,7 +118,7 @@ h1 {
     margin: 0 0 1rem;
     padding: 1rem;
     border: 2px solid #f399bb;
-    border-radius: 12px;
+    border-radius: 0px;
     background: rgba(0, 0, 0, 0.65);
     color: #fff;
 }
@@ -91,7 +144,7 @@ h1 {
 .lock-dial output {
     min-width: 2.5rem;
     padding: 0.25rem 0.5rem;
-    border-radius: 6px;
+    border-radius: 0px;
     background: #fff;
     color: #1b1b1b;
     font-size: 1.5rem;
@@ -109,7 +162,7 @@ button {
     margin: 6px 0;
     padding: 12px 22px;
     border: 2px solid #f399bb;
-    border-radius: 8px;
+    border-radius: 0px;
     background: linear-gradient(135deg, #e0abe0, #d480bf);
     color: #1b1b1b;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);

@@ -6,8 +6,8 @@
     <title>Option 1b1a</title>
     <link rel="stylesheet" href="FPStory.css">
 </head>
-<body>
-    <h1>Option 1b1a</h1>
+<body id = "lab-background">
+    <h1>Let's work together.</h1>
     <p>You trust the beast, and together you plan to find a way out of the laboratory.</p>
     <p>As you make your way to the exit, the scientist stops the both of you, attempting to bring you back for another one of his experiments.</p>
     <p>However, before the scientist can do anything, the beast lunges at him, leaving him unconsious. Then, the two of you walk out of the facility.</p>
@@ -16,5 +16,16 @@
     <button id="back-btn" data-target="option1b1.html">Back to the trust choice</button>
     <button id="restart-btn" data-target="index.html">Start over</button>
     <script src="story.js"></script>
+    <img id = "beast tip" src="https://png.pngtree.com/png-vector/20240815/ourmid/pngtree-white-ripped-paper-torn-edges-strips-isolated-on-background-png-image_13497364.png" alt="Beast Image" style="width:200px;height:auto;">
+    <script>
+      document.getElementById("beast tip").addEventListener("click", function() {
+        alert("The beast is a friendly creature that has been trapped in the laboratory for years. It tells you that you are still not free. There is another path.");
+        var audio = new Audio('JSconfetti.mp3');
+        audio.play();
+        document.getElementById("beast tip").style.display = "none";
+        window.addToInventory("Beast Tip");
+      });  
+    </script>
+
 </body>
 </html>

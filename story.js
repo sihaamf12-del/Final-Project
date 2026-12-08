@@ -1,3 +1,37 @@
+const storyProgressByPage = {
+    "question1.html": 12,
+    "question2.html": 24,
+    "option1.html": 36,
+    "option1a.html": 48,
+    "option1b.html": 48,
+    "option1a1.html": 60,
+    "option1b1.html": 60,
+    "option2a.html": 75
+};
+
+const currentPage = window.location.pathname.split("/").pop().toLowerCase();
+const storyProgress = currentPage.endsWith("ending.html") || currentPage === "option1a2.html"
+    ? 100
+    : storyProgressByPage[currentPage] || 0;
+const progressContainer = document.createElement("div");
+progressContainer.className = "story-progress";
+
+const progressLabel = document.createElement("label");
+progressLabel.htmlFor = "story-progress";
+progressLabel.textContent = "Story progress";
+
+const progressBar = document.createElement("progress");
+progressBar.id = "story-progress";
+progressBar.max = 100;
+progressBar.value = storyProgress;
+
+const progressValue = document.createElement("span");
+progressValue.className = "story-progress-value";
+progressValue.textContent = `${storyProgress}%`;
+
+progressContainer.append(progressLabel, progressBar, progressValue);
+document.body.prepend(progressContainer);
+
 window.inventory = JSON.parse(localStorage.getItem("inventory") || "[]");
 
 window.addToInventory = (item) => {
@@ -77,30 +111,35 @@ if (combinationForm) {
     });
 
     combinationForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+        try {
+            event.preventDefault();
 
-        const combination = Array.from(sliders, (slider) => slider.value).join("");
+            const combination = Array.from(sliders, (slider) => slider.value).join("");
 
-        if (combination === combinationForm.dataset.combination) {
-            message.textContent = "The lock clicks open. The way outside is clear.";
-            sliders.forEach((slider) => {
+            if (combination === combinationForm.dataset.combination) {
+                message.textContent = "The lock clicks open. The way outside is clear.";
+                sliders.forEach((slider) => {
                 slider.disabled = true;
-            });
-            combinationForm.querySelector('button[type="submit"]').disabled = true;
-            continueButton.hidden = false;
-            continueButton.focus();
-            return;
-        } else if (combination === "2026") {
-            message.textContent = "The lock...wait, what's happening?";
-             sliders.forEach((slider) => {
+                });
+                combinationForm.querySelector('button[type="submit"]').disabled = true;
+                continueButton.hidden = false;
+                continueButton.focus();
+                return;
+            } else if (combination === "2026") {
+                message.textContent = "The lock...wait, what's happening?";
+                sliders.forEach((slider) => {
                 slider.disabled = true;
-            });
-            combinationForm.querySelector('button[type="submit"]').disabled = true;
-            continueButton.hidden = false;
-            window.location.href = "secretEnding.html";
-            return;
-        } else {
-            message.textContent = "That combination didn't work. Adjust the sliders and try again.";
+                });
+                combinationForm.querySelector('button[type="submit"]').disabled = true;
+                continueButton.hidden = false;
+                window.location.href = "secretEnding.html";
+                return;
+            } else {
+                message.textContent = "That combination didn't work. Adjust the sliders and try again.";
+            }
+        } catch (error) {
+            console.error("Error during combination form submission:", error);
         }
+        
     });
 }

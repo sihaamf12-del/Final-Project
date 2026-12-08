@@ -6,11 +6,13 @@
     <title>Theater Exit Lock</title>
     <link rel="stylesheet" href="FPStory.css">
 </head>
-<body id="background2">
+<body id="theater-background">
     <h1>There's a lock on the door leading outside the theater</h1>
     <p>You will have to input a certain key to unlock the door. The key is a 4-digit number.</p>
     <button id="hint-button" type="button" aria-expanded="false" aria-controls="hint">Press for Hint</button>
     <p id="hint" hidden>Hint: Kaprekar's Constant!</p>
+    <button id="special-button" type="button" aria-expanded="false" aria-controls="special-hint" hidden>What's this?</button>
+    <p id="special-hint" hidden>Special Hint: The beast wrote down the number 2026. Maybe it can help you!</p>
 
     <form id="combination-form" data-combination="6174">
         <fieldset class="lock-dials">
@@ -40,7 +42,22 @@
     </form>
     <p id="lock-message" role="status" aria-live="polite"></p>
     <button id="continue-button" data-target="loopEnding.html" hidden>Go through the door</button>
-
     <script src="story.js"></script>
+    <script>
+        if (window.inventory && window.inventory.includes("Beast Tip")) {
+            const message = document.getElementById("lock-message");
+            message.textContent = "The beast has given you a tip! You can now access a special hint to help you unlock the door.";
+            const specialButton = document.getElementById("special-button");
+            specialButton.hidden = false;
+
+            specialButton.addEventListener("click", () => {
+                const specialHint = document.getElementById("special-hint");
+                const isExpanded = specialButton.getAttribute("aria-expanded") === "true";
+
+                specialButton.setAttribute("aria-expanded", String(!isExpanded));
+                specialHint.hidden = isExpanded;
+            });
+        }
+    </script>
 </body>
 </html>
