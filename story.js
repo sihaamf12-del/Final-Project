@@ -55,12 +55,20 @@ if (answerForm) {
     const answerInput = answerForm.querySelector("#answer-input");
     const submitButton = answerForm.querySelector('button[type="submit"]');
 
+    let timeLimit = 30000;
+
+    if (window.inventory.includes("Stopwatch")) {
+        timeLimit = 60000;
+    }
+
+    document.getElementById("time-limit").textContent = timeLimit / 1000;
+    
+
     const timer = setTimeout(() => {
         alert("Time's up! Please try again.");
         answerInput.value = "";
-        // when time is up, redirect to the index.html page to allow the user to try again
         window.location.href = "index.html";
-    }, 30000);
+    }, timeLimit);
 
     answerForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -96,6 +104,13 @@ if (hintButton) {
 }
 
 const combinationForm = document.querySelector("#combination-form");
+
+if (combinationForm && window.inventory.includes("Research Notes")) {
+    const notes = document.createElement("p");
+    notes.textContent = "Research Notes: The combination is " + combinationForm.dataset.combination;
+    notes.style.color = "lightgreen";
+    combinationForm.prepend(notes);
+}
 
 if (combinationForm) {
     const sliders = combinationForm.querySelectorAll('input[type="range"]');
@@ -142,4 +157,39 @@ if (combinationForm) {
         }
         
     });
+}
+if (currentPage === "loopending.html") {
+    window.addToInventory("Stopwatch");
+}
+
+if (currentPage === "pandemicending.html") {
+    window.addToInventory("Antidote");
+}
+
+if (currentPage === "raygunending.html") {
+    window.addToInventory("Power Cell");
+}
+
+if (currentPage === "saviorending.html") {
+    window.addToInventory("Syringe");
+}
+
+if (currentPage === "secretending.html") {
+    window.addToInventory("Research Notes");
+}
+
+if (currentPage === "uending.html") {
+    window.addToInventory("Master Key");
+}
+
+if (currentPage === "option1b1.html" && window.inventory.includes("Antidote")) {
+    const antidoteButton = document.createElement("button");
+    antidoteButton.textContent = "Use Antidote";
+
+    antidoteButton.addEventListener("click", () => {
+        alert("The antidote neutralizes the infection.");
+        window.location.href = "saviorEnding.html";
+    });
+
+    document.getElementById("dont-trust-btn").after(antidoteButton);
 }
